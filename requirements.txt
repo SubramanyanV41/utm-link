@@ -1,0 +1,12 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+PyJWT>=2.10
+pydantic>=2.9
+python-dotenv>=1.0
+
+# WebRTC peers
+aiortc>=1.15,<2
+websockets>=14
+# cryptography 51 bundles OpenSSL 4.1, whose larger DTLS hello aiortc 1.15 cannot
+# send correctly: peers stay in "connecting" forever. Lift this once aiortc is fixed.
+cryptography>=50,<51
